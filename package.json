@@ -1,0 +1,25 @@
+{
+  "name": "hotel-management-system",
+  "version": "1.0.0",
+  "description": "Система управління готелем (курсова робота, ДПЗ та шаблони проектування): Node.js + Express + MySQL, REST API, GoF-патерни",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node database/init.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "keywords": ["hotel", "booking", "express", "mysql", "design-patterns"],
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.10.0"
+  }
+}
