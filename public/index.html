@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kashtan Hotel — каталог номерів</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <p class="small" style="letter-spacing:3px;text-transform:uppercase;color:var(--gold)">Готель у серці Львова</p>
+      <h1>Затишні номери для відпочинку та ділових поїздок</h1>
+      <p>Оберіть дати, категорію та зручності — система покаже лише вільні номери й одразу розрахує вартість перебування з додатковими послугами.</p>
+    </div>
+  </section>
+
+  <div class="container search-bar">
+    <form class="card" id="searchForm">
+      <div><label for="checkIn">Заїзд</label><input type="date" id="checkIn" name="checkIn"></div>
+      <div><label for="checkOut">Виїзд</label><input type="date" id="checkOut" name="checkOut"></div>
+      <div><label for="guests">Гостей</label>
+        <select id="guests" name="guests"><option value="">Будь-яка</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <button class="btn btn-gold" type="submit">Знайти вільні номери</button>
+    </form>
+  </div>
+
+  <main class="container catalog">
+    <aside class="card filters" id="filters">
+      <h3>Фільтри</h3>
+      <div class="group"><label>Категорія</label><div id="catFilter"></div></div>
+      <div class="group">
+        <label>Ціна за ніч, грн</label>
+        <div class="grid-2"><input type="number" id="minPrice" placeholder="від" min="0"><input type="number" id="maxPrice" placeholder="до" min="0"></div>
+      </div>
+      <div class="group"><label>Зручності</label><div id="amenFilter"></div></div>
+      <div class="group"><button class="btn btn-outline btn-block" id="resetFilters" type="button">Скинути фільтри</button></div>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <div><h2 style="margin:0">Наші номери</h2><span class="muted small" id="resultInfo"></span></div>
+        <select id="sort" style="width:220px">
+          <option value="">За категорією</option>
+          <option value="price_asc">Ціна: від дешевших</option>
+          <option value="price_desc">Ціна: від дорожчих</option>
+          <option value="capacity">За кількістю місць</option>
+        </select>
+      </div>
+      <div class="rooms-grid" id="rooms"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/catalog.js"></script>
+</body>
+</html>

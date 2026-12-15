@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адмін-панель — Kashtan Hotel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-side" id="side">
+      <button data-view="dashboard" class="active">📊 Огляд</button>
+      <button data-view="bookings">📅 Бронювання</button>
+      <button data-view="rooms">🛏️ Номери</button>
+      <button data-view="services">🍽️ Послуги</button>
+      <button data-view="dictionaries">🏷️ Категорії та зручності</button>
+      <button data-view="clients">👥 Клієнти</button>
+      <button data-view="reports">📈 Звіти</button>
+    </aside>
+    <main class="admin-main" id="view"></main>
+  </div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

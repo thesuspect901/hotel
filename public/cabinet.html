@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Особистий кабінет — Kashtan Hotel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container page">
+    <h1 id="hello">Особистий кабінет</h1>
+    <div class="profile-head" id="stats"></div>
+    <div class="tabs" id="tabs">
+      <button data-tab="bookings" class="active">Мої бронювання</button>
+      <button data-tab="bonuses">Бонуси</button>
+      <button data-tab="notifications">Сповіщення <span id="unread"></span></button>
+      <button data-tab="profile">Профіль</button>
+    </div>
+    <section id="tab-bookings"></section>
+    <section id="tab-bonuses" class="hidden"></section>
+    <section id="tab-notifications" class="hidden"></section>
+    <section id="tab-profile" class="hidden"></section>
+  </main>
+  <script type="module" src="/js/cabinet.js"></script>
+</body>
+</html>

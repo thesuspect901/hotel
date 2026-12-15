@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Номер — Kashtan Hotel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container room-page" id="page">
+    <section id="roomInfo"><div class="empty">Завантаження...</div></section>
+    <aside class="booking-panel">
+      <form class="card" id="bookingForm">
+        <h3>Бронювання</h3>
+        <div class="grid-2">
+          <div class="field"><label for="checkIn">Заїзд</label><input type="date" id="checkIn" required></div>
+          <div class="field"><label for="checkOut">Виїзд</label><input type="date" id="checkOut" required></div>
+        </div>
+        <div class="field"><label for="guests">Кількість гостей</label><select id="guests"></select></div>
+        <div class="field"><label>Додаткові послуги</label><div id="services"></div></div>
+        <div class="field" id="bonusField"></div>
+        <div class="field"><label for="comment">Побажання</label><input id="comment" maxlength="255" placeholder="Напр.: пізній заїзд, дитяче ліжечко"></div>
+        <div id="quote" class="quote">Оберіть дати, щоб побачити вартість</div>
+        <div id="formMsg"></div>
+        <button class="btn btn-gold btn-block" id="bookBtn" type="submit">Забронювати</button>
+      </form>
+    </aside>
+  </main>
+  <script type="module" src="/js/room.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вхід — Kashtan Hotel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <form class="card auth-card" id="loginForm">
+      <h2>Вхід до системи</h2>
+      <p class="muted">Увійдіть, щоб бронювати номери та керувати бронюваннями.</p>
+      <div class="field"><label for="email">E-mail</label><input type="email" id="email" required autocomplete="username"></div>
+      <div class="field"><label for="password">Пароль</label><input type="password" id="password" required autocomplete="current-password"></div>
+      <div id="msg"></div>
+      <button class="btn btn-block" type="submit">Увійти</button>
+      <p class="small" style="text-align:center">Немає акаунта? <a href="/register">Зареєструватися</a></p>
+      <div class="demo-hint"><b>Демо-доступ:</b><br>
+        Клієнт: <a href="#" data-demo="client@hotel.ua|client123">client@hotel.ua / client123</a><br>
+        Адміністратор: <a href="#" data-demo="admin@hotel.ua|admin123">admin@hotel.ua / admin123</a></div>
+    </form>
+  </main>
+  <script type="module">
+    import { api, session } from '/js/api.js';
+    import { renderHeader, esc } from '/js/ui.js';
+    renderHeader();
+    const next = new URLSearchParams(location.search).get('next');
+    document.querySelectorAll('[data-demo]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const [email, password] = a.dataset.demo.split('|');
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = password;
+    }));
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const { token, user } = await api('/auth/login', { method: 'POST', body: {
+          email: document.getElementById('email').value, password: document.getElementById('password').value } });
+        session.save(token, user);
+        location.href = next || (user.role === 'admin' ? '/admin' : '/cabinet');
+      } catch (err) {
+        document.getElementById('msg').innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

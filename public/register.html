@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реєстрація — Kashtan Hotel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <form class="card auth-card" id="regForm">
+      <h2>Реєстрація</h2>
+      <p class="muted">Створіть акаунт, щоб бронювати номери та накопичувати бонуси.</p>
+      <div class="field"><label for="fullName">ПІБ</label><input id="fullName" required></div>
+      <div class="field"><label for="email">E-mail</label><input type="email" id="email" required></div>
+      <div class="field"><label for="phone">Телефон</label><input id="phone" placeholder="+380..."></div>
+      <div class="field"><label for="password">Пароль (мін. 6 символів)</label><input type="password" id="password" minlength="6" required></div>
+      <div id="msg"></div>
+      <button class="btn btn-gold btn-block" type="submit">Зареєструватися</button>
+      <p class="small" style="text-align:center">Вже маєте акаунт? <a href="/login">Увійти</a></p>
+    </form>
+  </main>
+  <script type="module">
+    import { api, session } from '/js/api.js';
+    import { renderHeader, esc } from '/js/ui.js';
+    renderHeader();
+    const v = (id) => document.getElementById(id).value;
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const { token, user } = await api('/auth/register', { method: 'POST', body: {
+          fullName: v('fullName'), email: v('email'), phone: v('phone'), password: v('password') } });
+        session.save(token, user);
+        location.href = '/cabinet';
+      } catch (err) {
+        document.getElementById('msg').innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
